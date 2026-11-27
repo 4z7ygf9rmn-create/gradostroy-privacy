@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Градостроитель v2.0 / City Builder v2.0</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #1e293b;
+      --card-inner: #0f172a;
+      --border: #334155;
+      --accent: #38bdf8;
+      --green: #4ade80;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      font-size: 2rem;
+    }
+    .brand h1 {
+      font-size: 1.35rem;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .brand p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .lang-switch {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .lang-btn.active {
+      background: #0284c7;
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .updated {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    section {
+      background: var(--card-inner);
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    section h2 {
+      font-size: 1.02rem;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    section p, section li {
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    section ul {
+      padding-left: 20px;
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .email-link {
+      color: var(--green);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .email-link:hover {
+      text-decoration: underline;
+    }
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-icon">🏙️</span>
+        <div>
+          <h1 id="doc-title">Политика конфиденциальности</h1>
+          <p id="doc-subtitle">Градостроитель v2.0 (City Builder v2.0)</p>
+        </div>
+      </div>
+      <div class="lang-switch">
+        <button class="lang-btn" id="btn-ru" onclick="setLang('ru')">🇷🇺 RU</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">🇬🇧 EN</button>
+        <button class="lang-btn" id="btn-fr" onclick="setLang('fr')">🇫🇷 FR</button>
+        <button class="lang-btn" id="btn-es" onclick="setLang('es')">🇪🇸 ES</button>
+      </div>
+    </div>
+
+    <div class="updated" id="doc-updated">Дата вступления в силу: 27 ноября 2026 г.</div>
+    <div id="doc-body"></div>
+
+    <footer>
+      © 2026 Градостроитель v2.0 · Support: <a class="email-link" href="mailto:guseynaliev12@gmail.com">guseynaliev12@gmail.com</a>
+    </footer>
+  </div>
+
+  <script>
+    const CONTENT = {
+      ru: {
+        title: 'Политика конфиденциальности',
+        subtitle: 'Градостроитель v2.0 (City Builder v2.0)',
+        updated: 'Дата последнего обновления: 27 ноября 2026 г.',
+        sections: [
+          {
+            h: '1. Общие положения',
+            p: 'Настоящая Политика конфиденциальности описывает, как мобильное и веб-приложение «Градостроитель v2.0» (City Builder v2.0) обрабатывает и защищает информацию пользователей в автономном и онлайн-режимах.'
+          },
+          {
+            h: '2. Какие данные мы обрабатываем',
+            p: 'Мы запрашиваем только минимально необходимые технические данные для работы игровых функций:',
+            list: [
+              '<b>Локальные сохранения:</b> карта города, бюджет, статистика и настройки хранятся локально на вашем устройстве (Capacitor Storage, IndexedDB, localStorage).',
+              '<b>Онлайн-функции (Supabase):</b> при использовании облачных сохранений, рейтинга городов, визитов к соседям или общего чата мэров на защищённый сервер Supabase (HTTPS/TLS) передаются технический идентификатор игрока (UUID), выбранный вами никнейм мэра, данные сохранения города и текст отправленных сообщений.',
+              '<b>Игровые сервисы платформ:</b> при использовании Apple Game Center (iOS) или Google Play Games (Android) данные учётной записи обрабатываются исключительно компаниями Apple или Google в соответствии с их политиками конфиденциальности.',
+              '<b>Обращения в поддержку:</b> если вы добровольно пишете нам на почту, ваш адрес email используется только для ответа на ваш запрос.'
+            ]
+          },
+          {
+            h: '3. Отсутствие продажи данных и рекламного трекинга',
+            p: 'Мы <b>не продаём, не сдаём в аренду и не передаём</b> персональные данные пользователей третьим лицам. В игре отсутствуют сторонние рекламные SDK, поведенческая реклама и рекламные идентификаторы (IDFA / GAID).'
+          },
+          {
+            h: '4. Безопасность онлайн-чата и модерация',
+            p: 'В общем чате мэров действует автоматическая фильтрация нецензурной лексики и запрещённого контента, а также встроенные инструменты безопасности: любой игрок может заблокировать другого пользователя или отправить жалобу на сообщение.'
+          },
+          {
+            h: '5. Удаление аккаунта и облачных данных',
+            p: 'Вы в любой момент можете полностью удалить свои облачные сохранения, статистику города, историю визитов и сообщения из базы данных:',
+            list: [
+              '<b>Внутри игры:</b> откройте <b>Настройки (⚙️) → «Удалить облачные данные и аккаунт»</b> и подтвердите действие.',
+              '<b>По запросу:</b> напишите на <a class="email-link" href="mailto:guseynaliev12@gmail.com">guseynaliev12@gmail.com</a> с указанием вашего никнейма или ID игрока, и мы удалим все связанные записи в течение 48 часов.'
+            ]
+          },
+          {
+            h: '6. Контакты разработчика',
+            p: 'По всем вопросам конфиденциальности и работы игры свяжитесь с нами: <a class="email-link" href="mailto:guseynaliev12@gmail.com">guseynaliev12@gmail.com</a>.'
+          }
+        ]
+      },
+      en: {
+        title: 'Privacy Policy',
+        subtitle: 'City Builder v2.0 (Градостроитель v2.0)',
+        updated: 'Last updated: November 27, 2026',
+        sections: [
+          {
+            h: '1. Overview',
+            p: 'This Privacy Policy explains how City Builder v2.0 ("Градостроитель v2.0") collects, uses, and protects information when you play offline or use online features.'
+          },
+          {
+            h: '2. Information We Process',
+            p: 'We only process the minimum technical data required to operate game features:',
+            list: [
+              '<b>Local Progress Storage:</b> Your city map, economy stats, and settings are stored locally on your device (Capacitor Storage, IndexedDB, localStorage).',
+              '<b>Online Features (Supabase):</b> When you use cloud saves, city leaderboards, neighbor visits, or the online Mayors Chat, a technical player identifier (UUID), your chosen mayor nickname, city save snapshot, and chat messages are transmitted over HTTPS/TLS to our Supabase backend.',
+              '<b>Platform Game Services:</b> When signing in with Apple Game Center or Google Play Games, your platform account data is processed solely by Apple or Google under their respective privacy policies.',
+              '<b>Customer Support:</b> If you voluntarily contact us via email, your email address is used solely to respond to your inquiry.'
+            ]
+          },
+          {
+            h: '3. No Data Selling or Ad Tracking',
+            p: 'We <b>do not sell, rent, or trade</b> user data to third parties. The app contains no third-party advertising networks and performs no cross-app ad tracking (no IDFA or GAID tracking).'
+          },
+          {
+            h: '4. Online Chat Safety & User-Generated Content',
+            p: 'The online Mayors Chat includes automated profanity and safety filtering, user blocking, and an in-app reporting mechanism so players can flag inappropriate content.'
+          },
+          {
+            h: '5. Account & Cloud Data Deletion',
+            p: 'You can permanently delete all of your cloud saves, leaderboard entries, visits, and chat messages at any time:',
+            list: [
+              '<b>In-App Deletion:</b> Open <b>Settings (⚙️) → "Delete Cloud Data & Account"</b> and confirm deletion.',
+              '<b>Email Request:</b> Contact <a class="email-link" href="mailto:guseynaliev12@gmail.com">guseynaliev12@gmail.com</a> with your mayor nickname or player ID, and we will erase your data within 48 hours.'
+            ]
+          },
+          {
+            h: '6. Contact Us',
+            p: 'If you have any questions about this Privacy Policy, please contact the developer at <a class="email-link" href="mailto:guseynaliev12@gmail.com">guseynaliev12@gmail.com</a>.'
+          }
+        ]
+      },
+      fr: {
+        title: 'Politique de confidentialité',
+        subtitle: 'City Builder v2.0 (Градостроитель v2.0)',
+        updated: 'Dernière mise à jour : 27 novembre 2026',
+        sections: [
+          {
+            h: '1. Généralités',
+            p: 'Cette Politique de confidentialité décrit le traitement des données dans le jeu City Builder v2.0 en mode hors ligne et en ligne.'
+          },
+          {
+            h: '2. Données traitées',
+            p: 'Seules les données techniques nécessaires au fonctionnement du jeu sont utilisées :',
+            list: [
+              '<b>Stockage local :</b> vos sauvegardes de ville et paramètres sont enregistrés localement sur votre appareil (Capacitor Storage, IndexedDB, localStorage).',
+              '<b>Fonctions en ligne (Supabase) :</b> la sauvegarde cloud, le classement et le chat en ligne transmettent un identifiant technique (UUID), votre pseudo de maire, les données de la ville et vos messages via HTTPS/TLS.',
+              '<b>Services de plateforme :</b> Apple Game Center et Google Play Games sont régis par les politiques d’Apple et de Google.'
+            ]
+          },
+          {
+            h: '3. Aucune vente de données ni suivi publicitaire',
+            p: 'L’application <b>ne vend ni ne partage</b> vos données personnelles avec des tiers et n’utilise aucun suivi publicitaire (IDFA / GAID).'
+          },
+          {
+            h: '4. Suppression des données cloud et du compte',
+            p: 'Vous pouvez supprimer définitivement vos données cloud à tout moment via <b>Paramètres (⚙️) → « Supprimer les données cloud et le compte »</b> ou en écrivant à <a class="email-link" href="mailto:guseynaliev12@gmail.com">guseynaliev12@gmail.com</a>.'
+          }
+        ]
+      },
+      es: {
+        title: 'Política de privacidad',
+        subtitle: 'City Builder v2.0 (Градостроитель v2.0)',
+        updated: 'Última actualización: 27 de noviembre de 2026',
+        sections: [
+          {
+            h: '1. Disposiciones generales',
+            p: 'Esta Política de privacidad explica cómo City Builder v2.0 trata y protege la información de los jugadores en modo sin conexión y en línea.'
+          },
+          {
+            h: '2. Información que procesamos',
+            p: 'Solo procesamos los datos técnicos mínimos necesarios para el funcionamiento del juego:',
+            list: [
+              '<b>Almacenamiento local:</b> las partidas guardadas y ajustes se almacenan localmente en tu dispositivo (Capacitor Storage, IndexedDB, localStorage).',
+              '<b>Funciones en línea (Supabase):</b> el guardado en la nube, la clasificación y el chat en línea transmiten un identificador técnico (UUID), tu apodo de alcalde, los datos de la ciudad y los mensajes mediante HTTPS/TLS.',
+              '<b>Servicios de plataforma:</b> Apple Game Center y Google Play Games se rigen por las políticas de Apple y Google.'
+            ]
+          },
+          {
+            h: '3. Sin venta de datos ni rastreo publicitario',
+            p: 'La aplicación <b>no vende ni comparte</b> datos personales con terceros y no utiliza redes publicitarias ni rastreo (IDFA / GAID).'
+          },
+          {
+            h: '4. Eliminación de datos en la nube y cuenta',
+            p: 'Puedes eliminar tus datos en la nube en cualquier momento desde <b>Ajustes (⚙️) → «Eliminar datos en la nube y cuenta»</b> o escribiendo a <a class="email-link" href="mailto:guseynaliev12@gmail.com">guseynaliev12@gmail.com</a>.'
+          }
+        ]
+      }
+    };
+
+    function setLang(lang) {
+      const data = CONTENT[lang] || CONTENT.en;
+      document.documentElement.lang = lang;
+      document.getElementById('doc-title').textContent = data.title;
+      document.getElementById('doc-subtitle').textContent = data.subtitle;
+      document.getElementById('doc-updated').textContent = data.updated;
+
+      ['ru', 'en', 'fr', 'es'].forEach(l => {
+        const b = document.getElementById('btn-' + l);
+        if (b) b.classList.toggle('active', l === lang);
+      });
+
+      const body = document.getElementById('doc-body');
+      body.innerHTML = data.sections.map(s => `
+        <section>
+          <h2>${s.h}</h2>
+          <p>${s.p}</p>
+          ${s.list ? `<ul>${s.list.map(li => `<li>${li}</li>`).join('')}</ul>` : ''}
+        </section>
+      `).join('');
+    }
+
+    const navLang = (navigator.language || 'en').slice(0, 2).toLowerCase();
+    setLang(['ru', 'en', 'fr', 'es'].includes(navLang) ? navLang : 'en');
+  </script>
+</body>
+</html>
